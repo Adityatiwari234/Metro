@@ -1,16 +1,9 @@
-// ============================================================
-//  METRO SYSTEM — Complete DSA Implementation in Java
-//  Data Structures: Graph (Adjacency List), Min-Heap (PriorityQueue)
-//  Algorithms: Dijkstra's Shortest Path, BFS, DFS
-// ============================================================
 
 import java.util.*;
 
 public class Metro {
-
-    // ─────────────────────────────────────────────────────────
-    // 1. EDGE — represents a connection between two stations
-    // ─────────────────────────────────────────────────────────
+ // 1. EDGE — represents a connection between two stations
+    
     static class Edge {
         String to;
         int    weight;
@@ -29,8 +22,8 @@ public class Metro {
     }
 
 
-    // 2. NODE — used inside the Min-Heap (Priority Queue)
-    //    Comparable so Java's PriorityQueue keeps min-dist on top
+    // 2. NODE — used inside the Min-Heap:
+    //    Comparable so Java's PriorityQueue keeps min-dist on top:
 
     static class HeapNode implements Comparable<HeapNode> {
         String node;
@@ -128,13 +121,8 @@ public class Metro {
             for (List<Edge> edges : adj.values()) total += edges.size();
             return total / 2; // undirected, counted twice
         }
-
-
         // DIJKSTRA'S ALGORITHM
-        // Time:  O((V + E) log V)  — Java PriorityQueue is a min-heap
-        // Space: O(V)
-
-        DijkstraResult dijkstra(String src) {
+ DijkstraResult dijkstra(String src) {
             Map<String, Integer> dist     = new HashMap<>();
             Map<String, String>  prev     = new HashMap<>();
             Map<String, String>  prevLine = new HashMap<>();
@@ -187,12 +175,12 @@ public class Metro {
             return path;
         }
 
-        // ─────────────────────────────────────────────────────
+       
         // BFS — Breadth-First Search
         // Finds all stations reachable within maxDepth stops
         // Time:  O(V + E)
         // Space: O(V)
-        // ─────────────────────────────────────────────────────
+    
         Map<String, Integer> bfs(String src, int maxDepth) {
             Map<String, Integer> visited = new LinkedHashMap<>(); // station -> depth
             Queue<String> queue          = new LinkedList<>();
@@ -219,12 +207,12 @@ public class Metro {
             return visited;
         }
 
-        // ─────────────────────────────────────────────────────
+        
         // DFS — Depth-First Search (iterative to avoid stack overflow)
         // Traverses all reachable stations
         // Time:  O(V + E)
         // Space: O(V)
-        // ─────────────────────────────────────────────────────
+        
         List<String> dfs(String src) {
             List<String>    order   = new ArrayList<>();
             Set<String>     visited = new LinkedHashSet<>();
@@ -258,10 +246,10 @@ public class Metro {
             return visited.size() == adj.size();
         }
 
-        // ─────────────────────────────────────────────────────
+  
         // FARE CALCULATOR
         // Based on travel time slabs + line transfers
-        // ─────────────────────────────────────────────────────
+       
         FareResult calculateFare(String src, String dst) {
             DijkstraResult result = dijkstra(src);
             int travelTime = result.dist.getOrDefault(dst, Integer.MAX_VALUE);
@@ -294,9 +282,9 @@ public class Metro {
                     new ArrayList<>(uniqueLines));
         }
 
-        // ─────────────────────────────────────────────────────
+        
         // PRINT ADJACENCY LIST
-        // ─────────────────────────────────────────────────────
+      
         void printGraph() {
             System.out.println("\n═══════════════════════════════════════════════");
             System.out.println("  METRO GRAPH — Adjacency List");
@@ -314,9 +302,9 @@ public class Metro {
         }
     }
 
-    // ─────────────────────────────────────────────────────────
+   
     // 6. BUILD THE METRO NETWORK
-    // ─────────────────────────────────────────────────────────
+    
     static MetroGraph buildMetroNetwork() {
         MetroGraph metro = new MetroGraph();
 
@@ -366,9 +354,8 @@ public class Metro {
         return metro;
     }
 
-    // ─────────────────────────────────────────────────────────
-    // 7. DEMO — MAIN
-    // ─────────────────────────────────────────────────────────
+    
+    
     public static void main(String[] args) {
         MetroGraph metro = buildMetroNetwork();
 
@@ -376,9 +363,7 @@ public class Metro {
         metro.printGraph();
 
         // ── A) Dijkstra: shortest paths from Airport ──
-        System.out.println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-        System.out.println("  A) DIJKSTRA — Shortest Paths from Airport");
-        System.out.println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        System.out.println("  A) DIJKSTRA — Shortest Paths from Airport");  
         DijkstraResult res = metro.dijkstra("Airport");
         for (Map.Entry<String, Integer> entry : res.dist.entrySet()) {
             String station = entry.getKey();
